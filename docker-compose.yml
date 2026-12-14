@@ -1,0 +1,31 @@
+# Container security lab: OWASP Juice Shop + Portainer
+# Start:  docker compose up -d
+# Stop:   docker compose down
+#
+# Both services are bound to 127.0.0.1 so they are reachable only from the
+# lab machine itself. Juice Shop is deliberately vulnerable: never expose it
+# to a network you do not control.
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: juice-shop
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    restart: always
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      # Portainer needs the Docker socket to manage containers.
+      # This gives it full control of Docker on the host: acceptable in an
+      # isolated lab, a real risk in production.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+volumes:
+  portainer_data:
