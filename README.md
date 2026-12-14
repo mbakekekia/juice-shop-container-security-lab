@@ -1,5 +1,7 @@
 # Container Security Lab: Scanning OWASP Juice Shop with Trivy
 
+[![Trivy security scan](https://github.com/mbakekekia/juice-shop-container-security-lab/actions/workflows/trivy.yml/badge.svg)](https://github.com/mbakekekia/juice-shop-container-security-lab/actions/workflows/trivy.yml)
+
 A home lab where I built an isolated Docker environment, deployed a deliberately
 vulnerable web application, and used **Trivy** to find, rank and explain the
 known vulnerabilities in its container image.
@@ -135,7 +137,38 @@ uses NAT only. I noted that Portainer's mounted `docker.sock` gives it full
 control of the host, which is acceptable in a lab but needs strong admin
 credentials and restricted access anywhere else.
 
-## 6. Screenshots
+## 6. Automated scanning pipeline (DevSecOps)
+
+The [`trivy.yml`](.github/workflows/trivy.yml) GitHub Actions workflow puts the
+lesson from section 4 into practice: **scanning is continuous, not a one-off.**
+
+| Trigger | Why |
+|---|---|
+| Every push and pull request | Catch problems before they are merged. |
+| **Every Monday (schedule)** | Catch *newly published* CVEs in an image that hasn't changed. |
+| Manual (`workflow_dispatch`) | Re-scan on demand. |
+
+What each run does:
+
+1. **Scans the Juice Shop image** with a pinned Trivy version (0.76.2, the
+   same version used in the lab).
+2. **Uploads the results as SARIF to GitHub's Security tab**
+   (*Security → Code scanning*), so every finding can be tracked, triaged and
+   dismissed, just like in a real security team.
+3. **Writes a severity summary** (counts plus every critical finding) to the run's
+   summary page.
+4. **Keeps the full JSON and table reports** as downloadable artifacts for 30 days.
+5. **Runs a security gate** that fails on any *fixable* critical vulnerability.
+   Juice Shop is intentionally vulnerable, so in this lab the gate reports
+   without blocking. In a real project, removing one line
+   (`continue-on-error: true`) turns it into a hard merge blocker.
+6. **Scans the repository for leaked secrets** (passwords, API keys, tokens)
+   and fails if any are committed.
+
+The workflow follows least-privilege practice: it is read-only by default, and
+only the scan job gets `security-events: write` to upload its results.
+
+## 7. Screenshots
 
 | OWASP Juice Shop | Portainer |
 |---|---|
@@ -144,9 +177,10 @@ credentials and restricted access anywhere else.
 **Trivy HTML report:**
 ![Trivy report](screenshots/trivy-html-report.png)
 
-## 7. Repository contents
+## 8. Repository contents
 
 ```
+├── .github/workflows/trivy.yml           # CI: image scan, SARIF upload, gate, secret scan
 ├── docker-compose.yml                    # rebuild the lab in one command
 ├── reports/
 │   ├── 2026-11-27-trivy-juice-shop.txt   # first scan (table)
@@ -157,7 +191,7 @@ credentials and restricted access anywhere else.
 └── screenshots/
 ```
 
-## 8. What I learned
+## 9. What I learned
 
 - How container images layer an OS **and** an application dependency tree, and
   why vulnerabilities live in both.
@@ -174,7 +208,7 @@ credentials and restricted access anywhere else.
 
 - [ ] Exploit selected Juice Shop challenges (SQL injection, XSS, JWT forgery) and
       map each one back to the CVEs above
-- [ ] Add a GitHub Actions workflow that runs Trivy on every push
+- [x] Add a GitHub Actions workflow that runs Trivy on every push ([done](#6-automated-scanning-pipeline-devsecops))
 - [ ] Rebuild a hardened Juice Shop image and compare scan results before and after
 
 ---

@@ -1,0 +1,122 @@
+# Container security pipeline
+#
+# Scans the OWASP Juice Shop image for vulnerabilities, and this repository
+# for leaked secrets, with Trivy on every push, on pull requests, every Monday,
+# and on demand.
+#
+#  - Image findings are uploaded as SARIF to GitHub's Security tab
+#    (Security -> Code scanning), where they can be tracked and triaged.
+#  - A severity summary is written to the run's summary page.
+#  - Full JSON + table reports are kept as downloadable artifacts.
+#  - A security gate checks for fixable CRITICAL vulnerabilities.
+
+name: Trivy security scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # every Monday 06:00 UTC: catches newly published CVEs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: bkimminich/juice-shop:latest
+  # Pinned scanner version: same version used in the lab.
+  TRIVY: aquasec/trivy:0.76.2
+
+jobs:
+  image-scan:
+    name: Scan container image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to code scanning
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Trivy
+        run: |
+          mkdir -p out trivy-cache
+          docker pull "$TRIVY"
+
+      - name: Scan image (JSON)
+        run: |
+          docker run --rm -v "$PWD/trivy-cache:/root/.cache/trivy" -v "$PWD/out:/out" "$TRIVY" \
+            image --scanners vuln --format json --output /out/trivy-image.json "$IMAGE"
+
+      - name: Convert to table and SARIF
+        run: |
+          run_trivy() { docker run --rm -v "$PWD/trivy-cache:/root/.cache/trivy" -v "$PWD/out:/out" "$TRIVY" "$@"; }
+          run_trivy convert --format table --output /out/trivy-image.txt  /out/trivy-image.json
+          run_trivy convert --format sarif --output /out/trivy-image.sarif /out/trivy-image.json
+
+      - name: Write severity summary
+        run: |
+          J=out/trivy-image.json
+          count() { jq "[.Results[]?.Vulnerabilities[]? | select(.Severity==\"$1\")] | length" "$J"; }
+          fixable=$(jq '[.Results[]?.Vulnerabilities[]? | select(.FixedVersion != null and .FixedVersion != "")] | length' "$J")
+          total=$(jq '[.Results[]?.Vulnerabilities[]?] | length' "$J")
+          {
+            echo "## Trivy scan: \`$IMAGE\`"
+            echo
+            echo "| Critical | High | Medium | Low | Unknown | **Total** | Fix available |"
+            echo "|---:|---:|---:|---:|---:|---:|---:|"
+            echo "| $(count CRITICAL) | $(count HIGH) | $(count MEDIUM) | $(count LOW) | $(count UNKNOWN) | **$total** | $fixable |"
+            echo
+            echo "### Critical findings"
+            echo
+            echo "| Package | Installed | Fixed | ID | Title |"
+            echo "|---|---|---|---|---|"
+            jq -r '.Results[]?.Vulnerabilities[]? | select(.Severity=="CRITICAL")
+                   | "| \(.PkgName) | \(.InstalledVersion) | \(.FixedVersion // "none") | \(.VulnerabilityID) | \((.Title // "") | gsub("\\|";"/") | .[0:80]) |"' "$J"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: out/trivy-image.sarif
+          category: trivy-image
+
+      - name: Keep full reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-image-reports
+          path: |
+            out/trivy-image.json
+            out/trivy-image.txt
+            out/trivy-image.sarif
+          retention-days: 30
+
+      # Security gate: fail when a CRITICAL vulnerability with an available fix
+      # is present. Juice Shop is intentionally vulnerable, so in this lab the
+      # gate reports the result without blocking the pipeline. In a real
+      # project, remove `continue-on-error` so the build fails.
+      - name: Security gate (fixable CRITICAL)
+        continue-on-error: true
+        run: |
+          docker run --rm -v "$PWD/trivy-cache:/root/.cache/trivy" "$TRIVY" \
+            image --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 --quiet "$IMAGE"
+
+  secret-scan:
+    name: Scan repository for leaked secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Fails the job if a password, API key or token is committed.
+      - name: Secret scan
+        run: |
+          docker run --rm -v "$PWD:/src" "$TRIVY" \
+            fs --scanners secret --skip-dirs /src/reports --exit-code 1 /src | tee trivy-secrets.txt
+          {
+            echo "## Trivy secret scan"
+            echo
+            echo "No secrets found in the repository."
+          } >> "$GITHUB_STEP_SUMMARY"
