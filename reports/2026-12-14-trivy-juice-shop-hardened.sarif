@@ -1,0 +1,2201 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Trivy Vulnerability Scanner",
+          "informationUri": "https://github.com/aquasecurity/trivy",
+          "name": "Trivy",
+          "rules": [
+            {
+              "id": "CVE-2026-102010",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if"
+              },
+              "fullDescription": {
+                "text": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-102010",
+              "help": {
+                "text": "Vulnerability CVE-2026-102010\nSeverity: MEDIUM\nPackage: libstdc++6\nFixed Version: \nLink: [CVE-2026-102010](https://avd.aquasec.com/nvd/cve-2026-102010)\nA flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
+                "markdown": "**Vulnerability CVE-2026-102010**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libstdc++6||[CVE-2026-102010](https://avd.aquasec.com/nvd/cve-2026-102010)|\n\nA flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-114690",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std"
+              },
+              "fullDescription": {
+                "text": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-114690",
+              "help": {
+                "text": "Vulnerability CVE-2026-114690\nSeverity: MEDIUM\nPackage: libstdc++6\nFixed Version: \nLink: [CVE-2026-114690](https://avd.aquasec.com/nvd/cve-2026-114690)\nA flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
+                "markdown": "**Vulnerability CVE-2026-114690**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libstdc++6||[CVE-2026-114690](https://avd.aquasec.com/nvd/cve-2026-114690)|\n\nA flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS)."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-114691",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "gcc: Integer wrap in `std"
+              },
+              "fullDescription": {
+                "text": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-114691",
+              "help": {
+                "text": "Vulnerability CVE-2026-114691\nSeverity: MEDIUM\nPackage: libstdc++6\nFixed Version: \nLink: [CVE-2026-114691](https://avd.aquasec.com/nvd/cve-2026-114691)\nA flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
+                "markdown": "**Vulnerability CVE-2026-114691**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libstdc++6||[CVE-2026-114691](https://avd.aquasec.com/nvd/cve-2026-114691)|\n\nA flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-115455",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "gcc: Stack overflow in std::bitset on libstdc++"
+              },
+              "fullDescription": {
+                "text": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-115455",
+              "help": {
+                "text": "Vulnerability CVE-2026-115455\nSeverity: MEDIUM\nPackage: libstdc++6\nFixed Version: \nLink: [CVE-2026-115455](https://avd.aquasec.com/nvd/cve-2026-115455)\nA flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
+                "markdown": "**Vulnerability CVE-2026-115455**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libstdc++6||[CVE-2026-115455](https://avd.aquasec.com/nvd/cve-2026-115455)|\n\nA flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS)."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-125709",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error."
+              },
+              "fullDescription": {
+                "text": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-125709",
+              "help": {
+                "text": "Vulnerability CVE-2026-125709\nSeverity: MEDIUM\nPackage: libstdc++6\nFixed Version: \nLink: [CVE-2026-125709](https://avd.aquasec.com/nvd/cve-2026-125709)\nA flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
+                "markdown": "**Vulnerability CVE-2026-125709**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libstdc++6||[CVE-2026-125709](https://avd.aquasec.com/nvd/cve-2026-125709)|\n\nA flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-95619",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "gcc: libstdc++ integer overflow in `new` operator"
+              },
+              "fullDescription": {
+                "text": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-95619",
+              "help": {
+                "text": "Vulnerability CVE-2026-95619\nSeverity: MEDIUM\nPackage: libstdc++6\nFixed Version: \nLink: [CVE-2026-95619](https://avd.aquasec.com/nvd/cve-2026-95619)\nA flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
+                "markdown": "**Vulnerability CVE-2026-95619**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libstdc++6||[CVE-2026-95619](https://avd.aquasec.com/nvd/cve-2026-95619)|\n\nA flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-115456",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "gcc: Out-of-bounds read in std::from_chars"
+              },
+              "fullDescription": {
+                "text": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-115456",
+              "help": {
+                "text": "Vulnerability CVE-2026-115456\nSeverity: LOW\nPackage: libstdc++6\nFixed Version: \nLink: [CVE-2026-115456](https://avd.aquasec.com/nvd/cve-2026-115456)\nA flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
+                "markdown": "**Vulnerability CVE-2026-115456**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libstdc++6||[CVE-2026-115456](https://avd.aquasec.com/nvd/cve-2026-115456)|\n\nA flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-145112",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ..."
+              },
+              "fullDescription": {
+                "text": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-145112",
+              "help": {
+                "text": "Vulnerability CVE-2026-145112\nSeverity: MEDIUM\nPackage: libc6\nFixed Version: \nLink: [CVE-2026-145112](https://avd.aquasec.com/nvd/cve-2026-145112)\nThe regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+                "markdown": "**Vulnerability CVE-2026-145112**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libc6||[CVE-2026-145112](https://avd.aquasec.com/nvd/cve-2026-145112)|\n\nThe regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2010-4756",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions"
+              },
+              "fullDescription": {
+                "text": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2010-4756",
+              "help": {
+                "text": "Vulnerability CVE-2010-4756\nSeverity: LOW\nPackage: libc6\nFixed Version: \nLink: [CVE-2010-4756](https://avd.aquasec.com/nvd/cve-2010-4756)\nThe glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
+                "markdown": "**Vulnerability CVE-2010-4756**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libc6||[CVE-2010-4756](https://avd.aquasec.com/nvd/cve-2010-4756)|\n\nThe glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2018-20796",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c"
+              },
+              "fullDescription": {
+                "text": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2018-20796",
+              "help": {
+                "text": "Vulnerability CVE-2018-20796\nSeverity: LOW\nPackage: libc6\nFixed Version: \nLink: [CVE-2018-20796](https://avd.aquasec.com/nvd/cve-2018-20796)\nIn the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
+                "markdown": "**Vulnerability CVE-2018-20796**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libc6||[CVE-2018-20796](https://avd.aquasec.com/nvd/cve-2018-20796)|\n\nIn the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2019-1010022",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "glibc: stack guard protection bypass"
+              },
+              "fullDescription": {
+                "text": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2019-1010022",
+              "help": {
+                "text": "Vulnerability CVE-2019-1010022\nSeverity: LOW\nPackage: libc6\nFixed Version: \nLink: [CVE-2019-1010022](https://avd.aquasec.com/nvd/cve-2019-1010022)\nGNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+                "markdown": "**Vulnerability CVE-2019-1010022**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libc6||[CVE-2019-1010022](https://avd.aquasec.com/nvd/cve-2019-1010022)|\n\nGNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2019-1010023",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation"
+              },
+              "fullDescription": {
+                "text": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2019-1010023",
+              "help": {
+                "text": "Vulnerability CVE-2019-1010023\nSeverity: LOW\nPackage: libc6\nFixed Version: \nLink: [CVE-2019-1010023](https://avd.aquasec.com/nvd/cve-2019-1010023)\nGNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+                "markdown": "**Vulnerability CVE-2019-1010023**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libc6||[CVE-2019-1010023](https://avd.aquasec.com/nvd/cve-2019-1010023)|\n\nGNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2019-1010024",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "glibc: ASLR bypass using cache of thread stack and heap"
+              },
+              "fullDescription": {
+                "text": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2019-1010024",
+              "help": {
+                "text": "Vulnerability CVE-2019-1010024\nSeverity: LOW\nPackage: libc6\nFixed Version: \nLink: [CVE-2019-1010024](https://avd.aquasec.com/nvd/cve-2019-1010024)\nGNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+                "markdown": "**Vulnerability CVE-2019-1010024**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libc6||[CVE-2019-1010024](https://avd.aquasec.com/nvd/cve-2019-1010024)|\n\nGNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2019-1010025",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "glibc: information disclosure of heap addresses of pthread_created thread"
+              },
+              "fullDescription": {
+                "text": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2019-1010025",
+              "help": {
+                "text": "Vulnerability CVE-2019-1010025\nSeverity: LOW\nPackage: libc6\nFixed Version: \nLink: [CVE-2019-1010025](https://avd.aquasec.com/nvd/cve-2019-1010025)\nGNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
+                "markdown": "**Vulnerability CVE-2019-1010025**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libc6||[CVE-2019-1010025](https://avd.aquasec.com/nvd/cve-2019-1010025)|\n\nGNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2019-9192",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c"
+              },
+              "fullDescription": {
+                "text": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2019-9192",
+              "help": {
+                "text": "Vulnerability CVE-2019-9192\nSeverity: LOW\nPackage: libc6\nFixed Version: \nLink: [CVE-2019-9192](https://avd.aquasec.com/nvd/cve-2019-9192)\nIn the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
+                "markdown": "**Vulnerability CVE-2019-9192**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libc6||[CVE-2019-9192](https://avd.aquasec.com/nvd/cve-2019-9192)|\n\nIn the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern"
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-146837",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "The catopen function in the GNU C Library version 2.0 and later accept ..."
+              },
+              "fullDescription": {
+                "text": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-146837",
+              "help": {
+                "text": "Vulnerability CVE-2026-146837\nSeverity: UNKNOWN\nPackage: libc6\nFixed Version: \nLink: [CVE-2026-146837](https://avd.aquasec.com/nvd/cve-2026-146837)\nThe catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
+                "markdown": "**Vulnerability CVE-2026-146837**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|UNKNOWN|libc6||[CVE-2026-146837](https://avd.aquasec.com/nvd/cve-2026-146837)|\n\nThe catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "0.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-146838",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ..."
+              },
+              "fullDescription": {
+                "text": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-146838",
+              "help": {
+                "text": "Vulnerability CVE-2026-146838\nSeverity: UNKNOWN\nPackage: libc6\nFixed Version: \nLink: [CVE-2026-146838](https://avd.aquasec.com/nvd/cve-2026-146838)\nMB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+                "markdown": "**Vulnerability CVE-2026-146838**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|UNKNOWN|libc6||[CVE-2026-146838](https://avd.aquasec.com/nvd/cve-2026-146838)|\n\nMB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "0.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-148716",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "An application processing a crafted response from a compromised DNS se ..."
+              },
+              "fullDescription": {
+                "text": "An application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-148716",
+              "help": {
+                "text": "Vulnerability CVE-2026-148716\nSeverity: UNKNOWN\nPackage: libc6\nFixed Version: \nLink: [CVE-2026-148716](https://avd.aquasec.com/nvd/cve-2026-148716)\nAn application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash.",
+                "markdown": "**Vulnerability CVE-2026-148716**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|UNKNOWN|libc6||[CVE-2026-148716](https://avd.aquasec.com/nvd/cve-2026-148716)|\n\nAn application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "0.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-95690",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments"
+              },
+              "fullDescription": {
+                "text": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-95690",
+              "help": {
+                "text": "Vulnerability CVE-2026-95690\nSeverity: MEDIUM\nPackage: libssl3t64\nFixed Version: \nLink: [CVE-2026-95690](https://avd.aquasec.com/nvd/cve-2026-95690)\nIssue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+                "markdown": "**Vulnerability CVE-2026-95690**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|libssl3t64||[CVE-2026-95690](https://avd.aquasec.com/nvd/cve-2026-95690)|\n\nIssue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-121481",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()"
+              },
+              "fullDescription": {
+                "text": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-121481",
+              "help": {
+                "text": "Vulnerability CVE-2026-121481\nSeverity: LOW\nPackage: libssl3t64\nFixed Version: \nLink: [CVE-2026-121481](https://avd.aquasec.com/nvd/cve-2026-121481)\nIssue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+                "markdown": "**Vulnerability CVE-2026-121481**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|libssl3t64||[CVE-2026-121481](https://avd.aquasec.com/nvd/cve-2026-121481)|\n\nIssue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-31808",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "file-type: file-type: Denial of Service due to infinite loop in ASF file parsing"
+              },
+              "fullDescription": {
+                "text": "file-type detects the file type of a file, stream, or data. Prior to 21.3.1, a denial of service vulnerability exists in the ASF (WMV/WMA) file type detection parser. When parsing a crafted input where an ASF sub-header has a size field of zero, the parser enters an infinite loop. The payload value becomes negative (-24), causing tokenizer.ignore(payload) to move the read position backwards, so the same sub-header is read repeatedly forever. Any application that uses file-type to detect the type of untrusted/attacker-controlled input is affected. An attacker can stall the Node.js event loop with a 55-byte payload. Fixed in version 21.3.1."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-31808",
+              "help": {
+                "text": "Vulnerability CVE-2026-31808\nSeverity: MEDIUM\nPackage: file-type\nFixed Version: 21.3.1\nLink: [CVE-2026-31808](https://avd.aquasec.com/nvd/cve-2026-31808)\nfile-type detects the file type of a file, stream, or data. Prior to 21.3.1, a denial of service vulnerability exists in the ASF (WMV/WMA) file type detection parser. When parsing a crafted input where an ASF sub-header has a size field of zero, the parser enters an infinite loop. The payload value becomes negative (-24), causing tokenizer.ignore(payload) to move the read position backwards, so the same sub-header is read repeatedly forever. Any application that uses file-type to detect the type of untrusted/attacker-controlled input is affected. An attacker can stall the Node.js event loop with a 55-byte payload. Fixed in version 21.3.1.",
+                "markdown": "**Vulnerability CVE-2026-31808**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|file-type|21.3.1|[CVE-2026-31808](https://avd.aquasec.com/nvd/cve-2026-31808)|\n\nfile-type detects the file type of a file, stream, or data. Prior to 21.3.1, a denial of service vulnerability exists in the ASF (WMV/WMA) file type detection parser. When parsing a crafted input where an ASF sub-header has a size field of zero, the parser enters an infinite loop. The payload value becomes negative (-24), causing tokenizer.ignore(payload) to move the read position backwards, so the same sub-header is read repeatedly forever. Any application that uses file-type to detect the type of untrusted/attacker-controlled input is affected. An attacker can stall the Node.js event loop with a 55-byte payload. Fixed in version 21.3.1."
+              },
+              "properties": {
+                "cvssv3_baseScore": 5.3,
+                "cvssv3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+                "precision": "very-high",
+                "security-severity": "5.3",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-144291",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "Glob matches files using patterns the shell uses. Prior to 14.0.6, the ..."
+              },
+              "fullDescription": {
+                "text": "Glob matches files using patterns the shell uses. Prior to 14.0.6, the glob ignore option composes absolute ignore patterns by inserting an escaped root/cwd path into a new glob string in src/ignore.ts, but the escape operation does not preserve braces as literal characters. When an affected application uses an absolute ignore rule and processes a brace-containing root/cwd path, the path is brace-expanded during re-parsing, the ignore matcher no longer matches the real literal path, and files intended to be excluded can be returned to the caller. This issue is fixed in version 14.0.6."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2026-144291",
+              "help": {
+                "text": "Vulnerability CVE-2026-144291\nSeverity: MEDIUM\nPackage: glob\nFixed Version: 14.0.6\nLink: [CVE-2026-144291](https://avd.aquasec.com/nvd/cve-2026-144291)\nGlob matches files using patterns the shell uses. Prior to 14.0.6, the glob ignore option composes absolute ignore patterns by inserting an escaped root/cwd path into a new glob string in src/ignore.ts, but the escape operation does not preserve braces as literal characters. When an affected application uses an absolute ignore rule and processes a brace-containing root/cwd path, the path is brace-expanded during re-parsing, the ignore matcher no longer matches the real literal path, and files intended to be excluded can be returned to the caller. This issue is fixed in version 14.0.6.",
+                "markdown": "**Vulnerability CVE-2026-144291**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|glob|14.0.6|[CVE-2026-144291](https://avd.aquasec.com/nvd/cve-2026-144291)|\n\nGlob matches files using patterns the shell uses. Prior to 14.0.6, the glob ignore option composes absolute ignore patterns by inserting an escaped root/cwd path into a new glob string in src/ignore.ts, but the escape operation does not preserve braces as literal characters. When an affected application uses an absolute ignore rule and processes a brace-containing root/cwd path, the path is brace-expanded during re-parsing, the ignore matcher no longer matches the real literal path, and files intended to be excluded can be returned to the caller. This issue is fixed in version 14.0.6."
+              },
+              "properties": {
+                "cvssv40_baseScore": 6.3,
+                "cvssv40_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2021-32822",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "hbs: Insertion of Sensitive Information into Externally-Accessible File or Directory and Exposure of Sensitive Information to an Unauthorized Actor"
+              },
+              "fullDescription": {
+                "text": "The npm hbs package is an Express view engine wrapper for Handlebars. Depending on usage, users of hbs may be vulnerable to a file disclosure vulnerability. There is currently no patch for this vulnerability. hbs mixes pure template data with engine configuration options through the Express render API. By overwriting internal configuration options a file disclosure vulnerability may be triggered in downstream applications. For an example PoC see the referenced GHSL-2021-020."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2021-32822",
+              "help": {
+                "text": "Vulnerability CVE-2021-32822\nSeverity: MEDIUM\nPackage: hbs\nFixed Version: \nLink: [CVE-2021-32822](https://avd.aquasec.com/nvd/cve-2021-32822)\nThe npm hbs package is an Express view engine wrapper for Handlebars. Depending on usage, users of hbs may be vulnerable to a file disclosure vulnerability. There is currently no patch for this vulnerability. hbs mixes pure template data with engine configuration options through the Express render API. By overwriting internal configuration options a file disclosure vulnerability may be triggered in downstream applications. For an example PoC see the referenced GHSL-2021-020.",
+                "markdown": "**Vulnerability CVE-2021-32822**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|hbs||[CVE-2021-32822](https://avd.aquasec.com/nvd/cve-2021-32822)|\n\nThe npm hbs package is an Express view engine wrapper for Handlebars. Depending on usage, users of hbs may be vulnerable to a file disclosure vulnerability. There is currently no patch for this vulnerability. hbs mixes pure template data with engine configuration options through the Express render API. By overwriting internal configuration options a file disclosure vulnerability may be triggered in downstream applications. For an example PoC see the referenced GHSL-2021-020."
+              },
+              "properties": {
+                "cvssv3_baseScore": 4,
+                "cvssv3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N",
+                "precision": "very-high",
+                "security-severity": "4.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5mrr-rgp6-x4gr",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "Command Injection in marsdb"
+              },
+              "fullDescription": {
+                "text": "All versions of `marsdb` are vulnerable to Command Injection. In the `DocumentMatcher` class, selectors on `$where` clauses are passed to a Function constructor unsanitized. This allows attackers to run arbitrary commands in the system when the function is executed.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative package until a fix is made available."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/advisories/GHSA-5mrr-rgp6-x4gr",
+              "help": {
+                "text": "Vulnerability GHSA-5mrr-rgp6-x4gr\nSeverity: CRITICAL\nPackage: marsdb\nFixed Version: \nLink: [GHSA-5mrr-rgp6-x4gr](https://github.com/advisories/GHSA-5mrr-rgp6-x4gr)\nAll versions of `marsdb` are vulnerable to Command Injection. In the `DocumentMatcher` class, selectors on `$where` clauses are passed to a Function constructor unsanitized. This allows attackers to run arbitrary commands in the system when the function is executed.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative package until a fix is made available.",
+                "markdown": "**Vulnerability GHSA-5mrr-rgp6-x4gr**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|CRITICAL|marsdb||[GHSA-5mrr-rgp6-x4gr](https://github.com/advisories/GHSA-5mrr-rgp6-x4gr)|\n\nAll versions of `marsdb` are vulnerable to Command Injection. In the `DocumentMatcher` class, selectors on `$where` clauses are passed to a Function constructor unsanitized. This allows attackers to run arbitrary commands in the system when the function is executed.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative package until a fix is made available."
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "9.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "CRITICAL"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2025-57349",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "messageformat has a prototype pollution vulnerability"
+              },
+              "fullDescription": {
+                "text": "The messageformat package, an implementation of the Unicode MessageFormat 2 specification for JavaScript, is vulnerable to prototype pollution due to improper handling of message key paths in versions prior to 2.3.0. The flaw arises when processing nested message keys containing special characters (e.g., __proto__ ), which can lead to unintended modification of the JavaScript Object prototype. This vulnerability may allow a remote attacker to inject properties into the global object prototype via specially crafted message input, potentially causing denial of service or other undefined behaviors in applications using the affected component."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2025-57349",
+              "help": {
+                "text": "Vulnerability CVE-2025-57349\nSeverity: LOW\nPackage: messageformat\nFixed Version: 3.0.0-beta.0\nLink: [CVE-2025-57349](https://avd.aquasec.com/nvd/cve-2025-57349)\nThe messageformat package, an implementation of the Unicode MessageFormat 2 specification for JavaScript, is vulnerable to prototype pollution due to improper handling of message key paths in versions prior to 2.3.0. The flaw arises when processing nested message keys containing special characters (e.g., __proto__ ), which can lead to unintended modification of the JavaScript Object prototype. This vulnerability may allow a remote attacker to inject properties into the global object prototype via specially crafted message input, potentially causing denial of service or other undefined behaviors in applications using the affected component.",
+                "markdown": "**Vulnerability CVE-2025-57349**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|LOW|messageformat|3.0.0-beta.0|[CVE-2025-57349](https://avd.aquasec.com/nvd/cve-2025-57349)|\n\nThe messageformat package, an implementation of the Unicode MessageFormat 2 specification for JavaScript, is vulnerable to prototype pollution due to improper handling of message key paths in versions prior to 2.3.0. The flaw arises when processing nested message keys containing special characters (e.g., __proto__ ), which can lead to unintended modification of the JavaScript Object prototype. This vulnerability may allow a remote attacker to inject properties into the global object prototype via specially crafted message input, potentially causing denial of service or other undefined behaviors in applications using the affected component."
+              },
+              "properties": {
+                "cvssv40_baseScore": 1.7,
+                "cvssv40_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:U",
+                "precision": "very-high",
+                "security-severity": "2.0",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2021-23771",
+              "name": "LanguageSpecificPackageVulnerability",
+              "shortDescription": {
+                "text": "Sandbox escape in notevil and argencoders-notevil"
+              },
+              "fullDescription": {
+                "text": "This affects all versions of package notevil; all versions of package argencoders-notevil. It is vulnerable to Sandbox Escape leading to Prototype pollution. The package fails to restrict access to the main context, allowing an attacker to add or modify an object's prototype. **Note:** This vulnerability derives from an incomplete fix in [SNYK-JS-NOTEVIL-608878](https://security.snyk.io/vuln/SNYK-JS-NOTEVIL-608878)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://avd.aquasec.com/nvd/cve-2021-23771",
+              "help": {
+                "text": "Vulnerability CVE-2021-23771\nSeverity: MEDIUM\nPackage: notevil\nFixed Version: \nLink: [CVE-2021-23771](https://avd.aquasec.com/nvd/cve-2021-23771)\nThis affects all versions of package notevil; all versions of package argencoders-notevil. It is vulnerable to Sandbox Escape leading to Prototype pollution. The package fails to restrict access to the main context, allowing an attacker to add or modify an object's prototype. **Note:** This vulnerability derives from an incomplete fix in [SNYK-JS-NOTEVIL-608878](https://security.snyk.io/vuln/SNYK-JS-NOTEVIL-608878).",
+                "markdown": "**Vulnerability CVE-2021-23771**\n| Severity | Package | Fixed Version | Link |\n| --- | --- | --- | --- |\n|MEDIUM|notevil||[CVE-2021-23771](https://avd.aquasec.com/nvd/cve-2021-23771)|\n\nThis affects all versions of package notevil; all versions of package argencoders-notevil. It is vulnerable to Sandbox Escape leading to Prototype pollution. The package fails to restrict access to the main context, allowing an attacker to add or modify an object's prototype. **Note:** This vulnerability derives from an incomplete fix in [SNYK-JS-NOTEVIL-608878](https://security.snyk.io/vuln/SNYK-JS-NOTEVIL-608878)."
+              },
+              "properties": {
+                "cvssv3_baseScore": 6.5,
+                "cvssv3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+                "precision": "very-high",
+                "security-severity": "6.5",
+                "tags": [
+                  "vulnerability",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "private-key",
+              "name": "Secret",
+              "shortDescription": {
+                "text": "Asymmetric Private Key"
+              },
+              "fullDescription": {
+                "text": "----BEGIN RSA PRIVATE KEY-----****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************-----END RSA PRIVATE"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://github.com/aquasecurity/trivy/blob/main/pkg/fanal/secret/builtin-rules.go",
+              "help": {
+                "text": "Secret Asymmetric Private Key\nSeverity: HIGH\nMatch: ----BEGIN RSA PRIVATE KEY-----****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************-----END RSA PRIVATE",
+                "markdown": "**Secret Asymmetric Private Key**\n| Severity | Match |\n| --- | --- |\n|HIGH|----BEGIN RSA PRIVATE KEY-----****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************-----END RSA PRIVATE|"
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "8.0",
+                "tags": [
+                  "secret",
+                  "security",
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "jwt-token",
+              "name": "Secret",
+              "shortDescription": {
+                "text": "JWT token"
+              },
+              "fullDescription": {
+                "text": "ocalStorage.setItem('token', '*******************************************************************************************************************************')"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://github.com/aquasecurity/trivy/blob/main/pkg/fanal/secret/builtin-rules.go",
+              "help": {
+                "text": "Secret JWT token\nSeverity: MEDIUM\nMatch: ocalStorage.setItem('token', '*******************************************************************************************************************************')",
+                "markdown": "**Secret JWT token**\n| Severity | Match |\n| --- | --- |\n|MEDIUM|ocalStorage.setItem('token', '*******************************************************************************************************************************')|"
+              },
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "5.5",
+                "tags": [
+                  "secret",
+                  "security",
+                  "MEDIUM"
+                ]
+              }
+            }
+          ],
+          "version": "0.76.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CVE-2026-102010",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Package: gcc-14-base\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-102010\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-102010](https://avd.aquasec.com/nvd/cve-2026-102010)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: gcc-14-base@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114690",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Package: gcc-14-base\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114690\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114690](https://avd.aquasec.com/nvd/cve-2026-114690)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: gcc-14-base@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114691",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Package: gcc-14-base\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114691\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114691](https://avd.aquasec.com/nvd/cve-2026-114691)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: gcc-14-base@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115455",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Package: gcc-14-base\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115455\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-115455](https://avd.aquasec.com/nvd/cve-2026-115455)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: gcc-14-base@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-125709",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Package: gcc-14-base\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-125709\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-125709](https://avd.aquasec.com/nvd/cve-2026-125709)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: gcc-14-base@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-95619",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Package: gcc-14-base\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-95619\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-95619](https://avd.aquasec.com/nvd/cve-2026-95619)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: gcc-14-base@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115456",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Package: gcc-14-base\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115456\nSeverity: LOW\nFixed Version: \nLink: [CVE-2026-115456](https://avd.aquasec.com/nvd/cve-2026-115456)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: gcc-14-base@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-145112",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2026-145112\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-145112](https://avd.aquasec.com/nvd/cve-2026-145112)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2010-4756",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2010-4756\nSeverity: LOW\nFixed Version: \nLink: [CVE-2010-4756](https://avd.aquasec.com/nvd/cve-2010-4756)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2018-20796",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2018-20796\nSeverity: LOW\nFixed Version: \nLink: [CVE-2018-20796](https://avd.aquasec.com/nvd/cve-2018-20796)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2019-1010022",
+          "ruleIndex": 10,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2019-1010022\nSeverity: LOW\nFixed Version: \nLink: [CVE-2019-1010022](https://avd.aquasec.com/nvd/cve-2019-1010022)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2019-1010023",
+          "ruleIndex": 11,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2019-1010023\nSeverity: LOW\nFixed Version: \nLink: [CVE-2019-1010023](https://avd.aquasec.com/nvd/cve-2019-1010023)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2019-1010024",
+          "ruleIndex": 12,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2019-1010024\nSeverity: LOW\nFixed Version: \nLink: [CVE-2019-1010024](https://avd.aquasec.com/nvd/cve-2019-1010024)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2019-1010025",
+          "ruleIndex": 13,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2019-1010025\nSeverity: LOW\nFixed Version: \nLink: [CVE-2019-1010025](https://avd.aquasec.com/nvd/cve-2019-1010025)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2019-9192",
+          "ruleIndex": 14,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2019-9192\nSeverity: LOW\nFixed Version: \nLink: [CVE-2019-9192](https://avd.aquasec.com/nvd/cve-2019-9192)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-146837",
+          "ruleIndex": 15,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2026-146837\nSeverity: UNKNOWN\nFixed Version: \nLink: [CVE-2026-146837](https://avd.aquasec.com/nvd/cve-2026-146837)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-146838",
+          "ruleIndex": 16,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2026-146838\nSeverity: UNKNOWN\nFixed Version: \nLink: [CVE-2026-146838](https://avd.aquasec.com/nvd/cve-2026-146838)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-148716",
+          "ruleIndex": 17,
+          "level": "note",
+          "message": {
+            "text": "Package: libc6\nInstalled Version: 2.41-12+deb13u6\nVulnerability CVE-2026-148716\nSeverity: UNKNOWN\nFixed Version: \nLink: [CVE-2026-148716](https://avd.aquasec.com/nvd/cve-2026-148716)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libc6@2.41-12+deb13u6"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-102010",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgcc-s1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-102010\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-102010](https://avd.aquasec.com/nvd/cve-2026-102010)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgcc-s1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114690",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgcc-s1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114690\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114690](https://avd.aquasec.com/nvd/cve-2026-114690)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgcc-s1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114691",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgcc-s1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114691\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114691](https://avd.aquasec.com/nvd/cve-2026-114691)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgcc-s1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115455",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgcc-s1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115455\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-115455](https://avd.aquasec.com/nvd/cve-2026-115455)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgcc-s1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-125709",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgcc-s1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-125709\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-125709](https://avd.aquasec.com/nvd/cve-2026-125709)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgcc-s1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-95619",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgcc-s1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-95619\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-95619](https://avd.aquasec.com/nvd/cve-2026-95619)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgcc-s1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115456",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Package: libgcc-s1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115456\nSeverity: LOW\nFixed Version: \nLink: [CVE-2026-115456](https://avd.aquasec.com/nvd/cve-2026-115456)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgcc-s1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-102010",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgomp1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-102010\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-102010](https://avd.aquasec.com/nvd/cve-2026-102010)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgomp1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114690",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgomp1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114690\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114690](https://avd.aquasec.com/nvd/cve-2026-114690)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgomp1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114691",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgomp1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114691\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114691](https://avd.aquasec.com/nvd/cve-2026-114691)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgomp1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115455",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgomp1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115455\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-115455](https://avd.aquasec.com/nvd/cve-2026-115455)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgomp1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-125709",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgomp1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-125709\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-125709](https://avd.aquasec.com/nvd/cve-2026-125709)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgomp1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-95619",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Package: libgomp1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-95619\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-95619](https://avd.aquasec.com/nvd/cve-2026-95619)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgomp1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115456",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Package: libgomp1\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115456\nSeverity: LOW\nFixed Version: \nLink: [CVE-2026-115456](https://avd.aquasec.com/nvd/cve-2026-115456)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libgomp1@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-95690",
+          "ruleIndex": 18,
+          "level": "warning",
+          "message": {
+            "text": "Package: libssl3t64\nInstalled Version: 3.5.10-1~deb13u1\nVulnerability CVE-2026-95690\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-95690](https://avd.aquasec.com/nvd/cve-2026-95690)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libssl3t64@3.5.10-1~deb13u1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-121481",
+          "ruleIndex": 19,
+          "level": "note",
+          "message": {
+            "text": "Package: libssl3t64\nInstalled Version: 3.5.10-1~deb13u1\nVulnerability CVE-2026-121481\nSeverity: LOW\nFixed Version: \nLink: [CVE-2026-121481](https://avd.aquasec.com/nvd/cve-2026-121481)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libssl3t64@3.5.10-1~deb13u1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-102010",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Package: libstdc++6\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-102010\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-102010](https://avd.aquasec.com/nvd/cve-2026-102010)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libstdc++6@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114690",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Package: libstdc++6\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114690\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114690](https://avd.aquasec.com/nvd/cve-2026-114690)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libstdc++6@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-114691",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Package: libstdc++6\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-114691\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-114691](https://avd.aquasec.com/nvd/cve-2026-114691)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libstdc++6@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115455",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Package: libstdc++6\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115455\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-115455](https://avd.aquasec.com/nvd/cve-2026-115455)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libstdc++6@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-125709",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Package: libstdc++6\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-125709\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-125709](https://avd.aquasec.com/nvd/cve-2026-125709)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libstdc++6@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-95619",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Package: libstdc++6\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-95619\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2026-95619](https://avd.aquasec.com/nvd/cve-2026-95619)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libstdc++6@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-115456",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Package: libstdc++6\nInstalled Version: 14.2.0-19\nVulnerability CVE-2026-115456\nSeverity: LOW\nFixed Version: \nLink: [CVE-2026-115456](https://avd.aquasec.com/nvd/cve-2026-115456)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "library/juice-shop-hardened",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "library/juice-shop-hardened: libstdc++6@14.2.0-19"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-31808",
+          "ruleIndex": 20,
+          "level": "warning",
+          "message": {
+            "text": "Package: file-type\nInstalled Version: 16.5.4\nVulnerability CVE-2026-31808\nSeverity: MEDIUM\nFixed Version: 21.3.1\nLink: [CVE-2026-31808](https://avd.aquasec.com/nvd/cve-2026-31808)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "juice-shop/node_modules/file-type/package.json",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "juice-shop/node_modules/file-type/package.json: file-type@16.5.4"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-144291",
+          "ruleIndex": 21,
+          "level": "warning",
+          "message": {
+            "text": "Package: glob\nInstalled Version: 7.2.3\nVulnerability CVE-2026-144291\nSeverity: MEDIUM\nFixed Version: 14.0.6\nLink: [CVE-2026-144291](https://avd.aquasec.com/nvd/cve-2026-144291)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "juice-shop/node_modules/rimraf/node_modules/glob/package.json",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "juice-shop/node_modules/rimraf/node_modules/glob/package.json: glob@7.2.3"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2021-32822",
+          "ruleIndex": 22,
+          "level": "warning",
+          "message": {
+            "text": "Package: hbs\nInstalled Version: 4.4.0\nVulnerability CVE-2021-32822\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2021-32822](https://avd.aquasec.com/nvd/cve-2021-32822)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "juice-shop/node_modules/hbs/package.json",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "juice-shop/node_modules/hbs/package.json: hbs@4.4.0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-5mrr-rgp6-x4gr",
+          "ruleIndex": 23,
+          "level": "error",
+          "message": {
+            "text": "Package: marsdb\nInstalled Version: 0.6.11\nVulnerability GHSA-5mrr-rgp6-x4gr\nSeverity: CRITICAL\nFixed Version: \nLink: [GHSA-5mrr-rgp6-x4gr](https://github.com/advisories/GHSA-5mrr-rgp6-x4gr)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "juice-shop/node_modules/marsdb/package.json",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "juice-shop/node_modules/marsdb/package.json: marsdb@0.6.11"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2025-57349",
+          "ruleIndex": 24,
+          "level": "note",
+          "message": {
+            "text": "Package: messageformat\nInstalled Version: 2.3.0\nVulnerability CVE-2025-57349\nSeverity: LOW\nFixed Version: 3.0.0-beta.0\nLink: [CVE-2025-57349](https://avd.aquasec.com/nvd/cve-2025-57349)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "juice-shop/node_modules/messageformat/package.json",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "juice-shop/node_modules/messageformat/package.json: messageformat@2.3.0"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2021-23771",
+          "ruleIndex": 25,
+          "level": "warning",
+          "message": {
+            "text": "Package: notevil\nInstalled Version: 1.3.3\nVulnerability CVE-2021-23771\nSeverity: MEDIUM\nFixed Version: \nLink: [CVE-2021-23771](https://avd.aquasec.com/nvd/cve-2021-23771)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "juice-shop/node_modules/notevil/package.json",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "juice-shop/node_modules/notevil/package.json: notevil@1.3.3"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "private-key",
+          "ruleIndex": 26,
+          "level": "error",
+          "message": {
+            "text": "Artifact: /juice-shop/build/lib/insecurity.js\nType: \nSecret Asymmetric Private Key\nSeverity: HIGH\nMatch: ----BEGIN RSA PRIVATE KEY-----****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************-----END RSA PRIVATE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/juice-shop/build/lib/insecurity.js",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 1,
+                  "endLine": 55,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/juice-shop/build/lib/insecurity.js"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "jwt-token",
+          "ruleIndex": 27,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: /juice-shop/frontend/src/app/app.guard.spec.ts\nType: \nSecret JWT token\nSeverity: MEDIUM\nMatch: ocalStorage.setItem('token', '***********************************************************************************************************************************************************')"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/juice-shop/frontend/src/app/app.guard.spec.ts",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 1,
+                  "endLine": 46,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/juice-shop/frontend/src/app/app.guard.spec.ts"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "jwt-token",
+          "ruleIndex": 27,
+          "level": "warning",
+          "message": {
+            "text": "Artifact: /juice-shop/frontend/src/app/last-login-ip/last-login-ip.component.spec.ts\nType: \nSecret JWT token\nSeverity: MEDIUM\nMatch: ocalStorage.setItem('token', '*******************************************************************************************************************************')"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/juice-shop/frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 1,
+                  "endLine": 72,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/juice-shop/frontend/src/app/last-login-ip/last-login-ip.component.spec.ts"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "private-key",
+          "ruleIndex": 26,
+          "level": "error",
+          "message": {
+            "text": "Artifact: /juice-shop/infrastructure/terraform/networking.tf\nType: \nSecret Asymmetric Private Key\nSeverity: HIGH\nMatch: ----BEGIN RSA PRIVATE KEY-----************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************-----END RSA PRIVATE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/juice-shop/infrastructure/terraform/networking.tf",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 1,
+                  "endLine": 171,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/juice-shop/infrastructure/terraform/networking.tf"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "private-key",
+          "ruleIndex": 26,
+          "level": "error",
+          "message": {
+            "text": "Artifact: /juice-shop/lib/insecurity.ts\nType: \nSecret Asymmetric Private Key\nSeverity: HIGH\nMatch: ----BEGIN RSA PRIVATE KEY-----****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************-----END RSA PRIVATE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/juice-shop/lib/insecurity.ts",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 1,
+                  "endLine": 21,
+                  "endColumn": 1
+                }
+              },
+              "message": {
+                "text": "/juice-shop/lib/insecurity.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "columnKind": "utf16CodeUnits",
+      "properties": {
+        "imageID": "sha256:c3f735249395f304df69dd2cf33629ac8c62d928447a76d43c560ed271713ac8",
+        "imageName": "juice-shop-hardened:latest",
+        "repoDigests": [
+          "juice-shop-hardened@sha256:c3f735249395f304df69dd2cf33629ac8c62d928447a76d43c560ed271713ac8"
+        ],
+        "repoTags": [
+          "juice-shop-hardened:latest"
+        ]
+      }
+    }
+  ]
+}

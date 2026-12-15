@@ -4,11 +4,14 @@
 
 A home lab where I built an isolated Docker environment, deployed a deliberately
 vulnerable web application, and used **Trivy** to find, rank and explain the
-known vulnerabilities in its container image.
+known vulnerabilities in its container image. I then **built a patched image
+that cuts the findings from 150 to 47** (criticals 7 → 1, highs 42 → 0) and
+proved the app still works.
 
 **Skills shown:** Linux administration · Docker & Docker Compose · container
 management with Portainer · vulnerability scanning (Trivy) · CVE triage and
-risk prioritisation · remediation planning · technical write-up
+risk prioritisation · remediation planning · dependency patching · multi-stage
+Docker builds · GitHub Actions (DevSecOps) · technical write-up
 
 ---
 
@@ -47,6 +50,9 @@ flowchart LR
 7. **Analysed and prioritised** the findings and wrote a remediation plan (below).
 8. **Codified the lab** in [`docker-compose.yml`](docker-compose.yml) so anyone
    can rebuild it with one command.
+9. **Fixed the components:** built a hardened image, re-scanned it and
+   smoke-tested it against the original ([section 6](#6-fixing-it-a-hardened-image-before--after)).
+10. **Automated scanning** with a GitHub Actions pipeline ([section 7](#7-automated-scanning-pipeline-devsecops)).
 
 ## 3. Reproduce the lab
 
@@ -137,7 +143,108 @@ uses NAT only. I noted that Portainer's mounted `docker.sock` gives it full
 control of the host, which is acceptable in a lab but needs strong admin
 credentials and restricted access anywhere else.
 
-## 6. Automated scanning pipeline (DevSecOps)
+## 6. Fixing it: a hardened image (before / after)
+
+Finding problems is half the job. To show the remediation plan actually works,
+I built a patched copy of the image from [`hardened/`](hardened/), re-scanned it
+with the same Trivy version and database, and tested that the app still runs.
+
+**How the [`Dockerfile`](hardened/Dockerfile) works** (multi-stage build):
+
+1. **Patch stage** (`node:24-trixie-slim`): copies the published app out of
+   `bkimminich/juice-shop:latest`, then [`patch-deps.sh`](hardened/patch-deps.sh)
+   swaps each vulnerable npm package for a fixed version **at exactly the path
+   Trivy reported**, including nested copies such as `sqlite3/node_modules/tar`.
+2. **Code changes** ([`patch-code.sh`](hardened/patch-code.sh)): the newer JWT
+   libraries have breaking API changes, so four lines of `lib/insecurity.js`
+   were updated. Most importantly, token verification now **pins the expected
+   algorithm** (`algorithms: ['RS256']`). Every edit is checked, and the build fails
+   if one doesn't apply.
+3. **Runtime stage:** the patched app is copied onto a **freshly rebuilt
+   distroless Node 24 / Debian 13.8 base**, which picks up the upstream OS
+   security fixes. It still runs as non-root user `65532`, with no shell or
+   package manager in the image.
+
+### Results (same scanner, same database, 14 Dec 2026)
+
+| Severity | Original | Hardened | Change |
+|---|---:|---:|---:|
+| Critical | 7 | **1** | −6 |
+| High | 42 | **0** | −42 |
+| Medium | 75 | **30** | −45 |
+| Low | 23 | **13** | −10 |
+| Unknown | 3 | **3** | 0 |
+| **Total** | **150** | **47** | **−69%** |
+| Fixable ("one upgrade away") | 106 | **3** | −103 |
+
+```mermaid
+xychart-beta
+    title "Vulnerabilities by severity: original vs hardened"
+    x-axis ["Critical", "High", "Medium", "Low"]
+    y-axis "Findings" 0 --> 80
+    bar [7, 42, 75, 23]
+    bar [1, 0, 30, 13]
+```
+
+- **OS layer:** 77 → 41. All 36 fixable findings are gone (glibc, OpenSSL, zstd).
+  The remaining 41 have no Debian fix yet.
+- **Node.js layer:** 73 → 6. The remaining six are accepted risks with a reason:
+
+| Package | Severity | Why it is still there |
+|---|---|---|
+| `marsdb` 0.6.11 | Critical | No fixed version exists. The fix is to replace the datastore (code change). |
+| `notevil` 1.3.3, `hbs` 4.4.0 | Medium | No fixed version exists. |
+| `file-type` 16.5.4 | Medium | The fix (v21) is ESM-only and needs a code migration. |
+| `glob` 7.2.3 (under `rimraf`) | Medium | The fix (v14) breaks `rimraf` 3's callback API. |
+| `messageformat` 2.3.0 | Low | The only fix is a 3.0 *beta*, so I won't ship a pre-release for a Low. |
+
+### Does it still work? Smoke test
+
+[`smoke-test.sh`](hardened/smoke-test.sh) runs the original (port 3000) and the
+hardened image (port 3001) side by side:
+
+| Check | Original | Hardened |
+|---|---|---|
+| Home page | 200 ✅ | 200 ✅ |
+| Register a user | 201 ✅ | 201 ✅ |
+| Log in (JWT issued) | yes ✅ | yes ✅ |
+| API with a valid token | 200 ✅ | 200 ✅ |
+| API with no token | 401 ✅ | 401 ✅ |
+| **API with a forged `alg: none` admin token** | **200 ❌ accepted** | **401 ✅ rejected** |
+| SQL-injection search (code flaw, unchanged) | 200 | 200 |
+
+The forged-token row is the real proof: upgrading `express-jwt` and pinning the
+algorithm **closes an authentication bypass** that let anyone pose as admin.
+The last row is a reminder that **patching components doesn't fix flaws in
+your own code**. SQL injection needs a code fix, and an image scanner can't
+find it. That's where application testing (SAST/DAST, pentesting) comes in.
+
+**Trade-offs I made, as I would document them for a team:**
+- I kept the app's 1024-bit RSA JWT key (`allowInsecureKeySizes: true`),
+  because Juice Shop's challenges depend on it. In production I would generate
+  a 2048-bit or larger key pair instead.
+- Some Juice Shop hacking challenges (for example JWT forgery) no longer work in
+  the hardened image. That's the point: it is the "after" picture, and the
+  original image stays available for practice.
+- The pipeline later flagged a new critical (`proxy-addr` 2.0.7, CVE-2026-90711)
+  that was published after this local scan. The fix is one more `swap` line in
+  `patch-deps.sh`, so the process above handles new CVEs the same way.
+
+Reports: [`hardened.txt`](reports/2026-12-14-trivy-juice-shop-hardened.txt) ·
+[`hardened.html`](reports/2026-12-14-trivy-juice-shop-hardened.html) ·
+[`hardened.json`](reports/2026-12-14-trivy-juice-shop-hardened.json) ·
+[`hardened.sarif`](reports/2026-12-14-trivy-juice-shop-hardened.sarif)
+
+### Reproduce
+
+```bash
+cd hardened
+docker build -t juice-shop-hardened .        # ~10 min on a small VM
+trivy image juice-shop-hardened              # compare with bkimminich/juice-shop
+sh smoke-test.sh                             # needs the original running on :3000
+```
+
+## 7. Automated scanning pipeline (DevSecOps)
 
 The [`trivy.yml`](.github/workflows/trivy.yml) GitHub Actions workflow puts the
 lesson from section 4 into practice: **scanning is continuous, not a one-off.**
@@ -168,7 +275,7 @@ What each run does:
 The workflow follows least-privilege practice: it is read-only by default, and
 only the scan job gets `security-events: write` to upload its results.
 
-## 7. Screenshots
+## 8. Screenshots
 
 | OWASP Juice Shop | Portainer |
 |---|---|
@@ -177,21 +284,27 @@ only the scan job gets `security-events: write` to upload its results.
 **Trivy HTML report:**
 ![Trivy report](screenshots/trivy-html-report.png)
 
-## 8. Repository contents
+## 9. Repository contents
 
 ```
 ├── .github/workflows/trivy.yml           # CI: image scan, SARIF upload, gate, secret scan
 ├── docker-compose.yml                    # rebuild the lab in one command
+├── hardened/
+│   ├── Dockerfile                        # multi-stage patched build
+│   ├── patch-deps.sh                     # swaps vulnerable npm packages for fixed ones
+│   ├── patch-code.sh                     # JWT API changes + algorithm pinning
+│   └── smoke-test.sh                     # original vs hardened functional test
 ├── reports/
 │   ├── 2026-11-27-trivy-juice-shop.txt   # first scan (table)
 │   ├── 2026-12-14-trivy-juice-shop.txt   # second scan (table)
 │   ├── 2026-12-14-trivy-juice-shop.html  # second scan (HTML, open in a browser)
 │   ├── 2026-12-14-trivy-juice-shop.json  # second scan (machine-readable)
-│   └── 2026-12-14-trivy-juice-shop.sarif # second scan (for GitHub code scanning)
+│   ├── 2026-12-14-trivy-juice-shop.sarif # second scan (for GitHub code scanning)
+│   └── 2026-12-14-trivy-juice-shop-hardened.{txt,html,json,sarif}  # after patching
 └── screenshots/
 ```
 
-## 9. What I learned
+## 10. What I learned
 
 - How container images layer an OS **and** an application dependency tree, and
   why vulnerabilities live in both.
@@ -201,6 +314,11 @@ only the scan job gets `security-events: write` to upload its results.
   upgrade away.
 - Vulnerability counts drift upward on an unchanged image, so scanning belongs
   in CI **and** on a schedule.
+- **Upgrades break things.** Three of the fixes needed code changes, and the app's
+  own startup check rejected new versions until the manifest was updated. That's
+  why a smoke test belongs next to every patch.
+- **Patching components ≠ secure app.** It removed 69% of the findings but none
+  of the app's own code flaws (SQL injection still works).
 - Practical Docker troubleshooting: port publishing, volumes, the Docker socket,
   and group permissions.
 
@@ -208,8 +326,10 @@ only the scan job gets `security-events: write` to upload its results.
 
 - [ ] Exploit selected Juice Shop challenges (SQL injection, XSS, JWT forgery) and
       map each one back to the CVEs above
-- [x] Add a GitHub Actions workflow that runs Trivy on every push ([done](#6-automated-scanning-pipeline-devsecops))
-- [ ] Rebuild a hardened Juice Shop image and compare scan results before and after
+- [x] Add a GitHub Actions workflow that runs Trivy on every push ([done](#7-automated-scanning-pipeline-devsecops))
+- [x] Rebuild a hardened Juice Shop image and compare scan results before and after ([done](#6-fixing-it-a-hardened-image-before--after))
+- [ ] Replace `marsdb` and `notevil` (no fixes exist) and migrate to ESM `file-type` 21
+- [ ] Generate a 2048-bit JWT key pair and build the hardened image in CI
 
 ---
 
